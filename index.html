@@ -294,7 +294,7 @@ html.locked,html.locked body{overflow:hidden}
 <!-- ========== PHOTO 1 ========== -->
 <section id="photo" class="sc" data-scene="pass">
 <div class="wrap dl">
-<div class="frame rv"><img src="photo1.jpg" loading="lazy" decoding="async" alt="Ridhaansh roaring in his bear pyjamas" style="object-position:50% 22%"></div>
+<div class="frame rv"><img src="photo1.jpg" decoding="async" alt="Ridhaansh roaring in his bear pyjamas" style="object-position:50% 22%"></div>
 <div class="pk" style="left:calc(50% - 60px);bottom:-48px"><div class="rv up" style="--dl:.5s" data-art="lion:roar:120"></div></div>
 <span class="bub rv" style="--dl:1.1s">Roarrr!</span>
 </div>
@@ -312,12 +312,12 @@ html.locked,html.locked body{overflow:hidden}
 <section class="g2 sc" data-scene="pass">
 <div class="wrap dr2">
 <div class="giraffe" aria-hidden="true"><div class="rv up" style="--dl:.4s" data-art="giraffe:70"></div></div>
-<div class="pol tl rv l t1"><img src="photo2.jpg" loading="lazy" decoding="async" alt="Ridhaansh sitting among green leaves" style="object-position:50% 28%"></div>
+<div class="pol tl rv l t1"><img src="photo2.jpg" decoding="async" alt="Ridhaansh sitting among green leaves" style="object-position:50% 28%"></div>
 <div class="pk el" style="right:-16px;bottom:-34px"><div class="rv" style="--dl:.6s" data-art="eleb:96"></div></div>
 </div>
 <p class="pcap rv">365 days of giggles, cuddles<br>&amp; tiny adventures 🐾<small>Those big curious eyes have been exploring the world for one whole year</small></p>
 <div class="wrap dl">
-<div class="pol sq rv r t2"><img src="photo3.jpg" loading="lazy" decoding="async" alt="Ridhaansh lifted up high among the trees" style="object-position:62% 30%"></div>
+<div class="pol sq rv r t2"><img src="photo3.jpg" decoding="async" alt="Ridhaansh lifted up high among the trees" style="object-position:62% 30%"></div>
 </div>
 <p class="pcap rv">Lifted high on a whole lot of love 💛<small>Come celebrate our little wild one as he turns one!</small></p>
 </section>
@@ -491,8 +491,11 @@ const kick=()=>{if(!busy){busy=true;moved=performance.now();requestAnimationFram
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',()=>{scenes.forEach(s=>s.p=-1);kick()});measure();
 
 /* ---------- SCROLL-TRIGGERED REVEALS ---------- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
-document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const RV=[...document.querySelectorAll('.rv')],show=e=>{e.classList.add('in');io.unobserve(e)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)show(e.target)}),{threshold:0,rootMargin:'0px 0px -8% 0px'});
+RV.forEach(e=>io.observe(e));
+/* safety net: anything whose box has reached the screen is shown, even if the observer missed it */
+let rvT=0;addEventListener('scroll',()=>{if(rvT)return;rvT=setTimeout(()=>{rvT=0;const vh=innerHeight;RV.forEach(e=>{if(!e.classList.contains('in')&&e.getBoundingClientRect().top<vh*.95)show(e)})},250)},{passive:true});
 
 /* ---------- COUNTDOWN ---------- */
 const d=Math.ceil((new Date(2026,11,29,17,30)-new Date())/864e5),cd=$('cd');
