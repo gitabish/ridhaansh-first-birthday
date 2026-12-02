@@ -1,0 +1,502 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ridhaansh’s 1st Birthday · The Wild One</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Caveat+Brush&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+@property --p{syntax:'<number>';inherits:false;initial-value:0}@property --m{syntax:'<number>';inherits:false;initial-value:0}
+:root{color-scheme:only light;--bg:#f6f2e9;--bg2:#e0efdc;--ink:#3d5e49;--soft:#6c8c76;--card:#fffdf7;--leaf:#8dbb94;--leaf2:#bddab7;--vn:#7aa886;--ff:#f2c75c;--bd:#d9e3d2;--sh:rgba(70,100,80,.2);--night:0}
+
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Fredoka',system-ui,sans-serif;text-align:center;overflow-x:hidden;line-height:1.4;-webkit-text-size-adjust:100%}
+@supports(overflow:clip){body{overflow-x:clip}}
+svg{display:block;overflow:visible}
+[data-art]{display:block}
+section{position:relative;padding:56px 20px;overflow:hidden}
+.sc{--p:0;--m:0}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100svh;padding:140px 20px 150px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(var(--bg2),var(--bg))}
+.ht{position:relative;z-index:2;transform:translateY(calc(var(--p)*-110px));opacity:calc(1 - var(--p)*1.7)}
+.eyebrow{font-size:15px;color:var(--soft);font-weight:500;letter-spacing:.06em}
+h1{font:400 clamp(48px,14.5vw,88px)/1.05 'Caveat Brush',cursive;margin:6px 0 2px}
+.sub{font-size:clamp(24px,7vw,34px);font-weight:600;margin-bottom:16px}
+.pill{display:inline-block;background:#f7d98b;color:#5a4818;padding:7px 20px;border-radius:99px;font-weight:600;font-size:16px}
+.join{font:400 clamp(28px,7.5vw,36px)/1.2 'Caveat Brush',cursive;color:#c9763e;margin-top:20px}
+#vines{position:absolute;inset:0;pointer-events:none}
+.vine{position:absolute;top:-4px;width:40px;transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate}
+.vi{transform-origin:50% 0}
+.swing{position:absolute;top:-4px;transform-origin:50% 0;z-index:1}
+.mk{right:4%;animation:sway2 3.2s ease-in-out infinite alternate}
+.sl{right:10%;top:10px;animation:sway 6s ease-in-out infinite alternate}
+.tail{transform-box:fill-box;transform-origin:0 0;animation:wag 1.4s ease-in-out infinite alternate}
+.parrot{position:absolute;left:6%;bottom:68px;z-index:2;animation:bob 2s ease-in-out infinite}
+.pw{position:relative;display:inline-block}
+.wing{transform-box:fill-box;transform-origin:50% 0;animation:flap .9s ease-in-out infinite alternate}
+.phead{transform-origin:46px 44px;animation:headbob .55s ease-in-out infinite alternate}
+.lowbeak{transform-origin:54px 36px;animation:chirp 3.2s ease-in-out infinite}
+.flyp{transform:rotate(-8deg)}
+.flyp .wing{animation:flapfast .22s ease-in-out infinite alternate}
+.nt{position:absolute;font:700 22px 'Fredoka',sans-serif;opacity:0;animation:note 3.2s ease-out infinite;pointer-events:none}
+.bobv{animation:bobv 1.5s ease-in-out infinite}
+.bush{position:absolute;bottom:-1px;left:-5%;width:110%;height:80px;animation:bushwave 6s ease-in-out infinite alternate}
+.hint{position:absolute;bottom:96px;left:0;right:0;z-index:2;color:var(--soft);text-decoration:none;font-weight:500;animation:hop 1.6s ease-in-out infinite}
+.autorun{position:absolute;left:0;bottom:60px;z-index:1;width:84px;animation:autorun 20s linear infinite}
+.autobird{position:absolute;left:0;z-index:1;color:var(--soft);animation:autofly 24s linear infinite}
+
+/* ---------- PINNED SCENES ---------- */
+.pin{padding:0;height:250svh;overflow:visible}
+.run{position:absolute}
+.stars{position:absolute}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;--gh:15svh}
+.stage>*{position:absolute}
+.sky{inset:0}
+.sky.a{background:linear-gradient(var(--bg),var(--bg2) 60%,var(--bg2))}
+.sky.dusk{background:linear-gradient(#f6a97a 0%,#f8cfa0 45%,#f4e3c4 100%);opacity:clamp(0,calc(var(--p)*3.2),1)}
+.sky.night{background:linear-gradient(#142a3d 0%,#1d3a3a 100%);opacity:clamp(0,calc((var(--p) - .35)*2.4),1)}
+.stars{inset:0;pointer-events:none}
+.stars i{position:absolute;border-radius:50%;background:#fff;animation:twinkle 3s ease-in-out infinite alternate}
+.stage .stars{opacity:clamp(0,calc((var(--p) - .45)*3),1)}
+.sun{width:130px;height:130px;right:9%;top:6svh;border-radius:50%;background:radial-gradient(circle,#fffbe0 0 34%,#ffe78f 36% 58%,rgba(255,231,143,0) 70%);z-index:0;transform:translateY(calc((1 - var(--p))*8svh))}
+.sun .rays{position:absolute;inset:-40px;border-radius:50%;background:repeating-conic-gradient(rgba(255,231,143,.55) 0 7deg,transparent 7deg 22deg);-webkit-mask:radial-gradient(circle,#000 28%,transparent 68%);mask:radial-gradient(circle,#000 28%,transparent 68%)}
+.sun.set{background:radial-gradient(circle,#fff0c0 0 30%,#ffb066 34% 56%,rgba(255,176,102,0) 70%);transform:translateY(calc(var(--p)*74svh))}
+.sun.set .rays{background:repeating-conic-gradient(rgba(255,176,102,.5) 0 7deg,transparent 7deg 22deg)}
+.moon{width:80px;height:80px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,#f6ecc0 60%,#e8dca6);box-shadow:0 0 50px 14px rgba(255,246,214,.28)}
+.moon::after{content:"";position:absolute;left:46%;top:52%;width:14px;height:14px;border-radius:50%;background:rgba(190,175,120,.35);box-shadow:-18px -16px 0 -3px rgba(190,175,120,.3),12px -22px 0 -5px rgba(190,175,120,.28)}
+.moon.mb{right:12%;top:9svh;z-index:1;transform:translateY(calc((1 - var(--p))*62svh));opacity:clamp(0,calc((var(--p) - .3)*3),1)}
+.layer{left:0;bottom:0;height:100%;width:190vw;will-change:transform}
+.layer.far{transform:translate3d(calc(var(--p)*-16vw),0,0)}
+.layer.mid{transform:translate3d(calc(var(--p)*-42vw),0,0)}
+.layer.tuf{transform:translate3d(calc(var(--p)*-80vw),0,0)}
+.tree{position:absolute;transform-origin:50% 100%}
+.tree svg{height:100%;width:auto}
+.layer.mid .tree{animation:tsw 4.5s ease-in-out infinite alternate}
+.ground{left:0;bottom:0;width:100%;height:var(--gh);background:linear-gradient(#9cc6a1,#74a881)}
+.ground::before{content:"";position:absolute;left:0;right:0;top:-10px;height:20px;background:radial-gradient(circle at 11px 10px,#9cc6a1 10px,transparent 11px) repeat-x;background-size:22px 20px}
+.tuft{position:absolute;transform-origin:50% 100%;animation:sway 2.8s ease-in-out infinite alternate}
+.vb{inset:0;pointer-events:none;z-index:3}
+.run{left:0;width:var(--w0);will-change:transform;transform:translate3d(calc((var(--a) + var(--p)*var(--b))*(100vw + var(--w0)) - var(--w0)),0,0)}
+.face{transform-origin:var(--fo,65px 50px);transition:transform .3s}
+.run.l .face{transform:scaleX(-1)}
+html.up .run.r .face{transform:scaleX(-1)}
+html.up .run.l .face{transform:scaleX(1)}
+.leg{transform-box:fill-box;transform-origin:50% 0;animation:scamper .24s linear infinite alternate;animation-play-state:paused}
+.leg.rv2,.eleg.rv2{animation-direction:alternate-reverse}
+.eleg{animation:stride .7s ease-in-out infinite alternate;animation-play-state:paused}
+.hop{animation:bounce .3s ease-in-out infinite alternate;animation-play-state:paused}
+.hop.slow{animation-duration:.55s}
+.tort .leg{animation-duration:.55s}
+html.scrolling .live .leg,html.scrolling .live .eleg,html.scrolling .live .hop,.auto .leg,.auto .hop{animation-play-state:running}
+.stail{transform-origin:46px 68px;animation:tailflick 1.6s ease-in-out infinite alternate}
+.ctail{transform-origin:30px 70px;animation:wag 1.6s ease-in-out infinite alternate}
+.etail{transform-origin:36px 74px;animation:wag 1.8s ease-in-out infinite alternate}
+.eear{transform-origin:172px 52px;animation:ear 1.6s ease-in-out infinite alternate}
+.etrunk{transform-origin:186px 86px;animation:trunkAct 7s ease-in-out infinite}
+.dr{animation:spray 7s ease-in infinite;opacity:0}
+.nod{transform-origin:120px 70px;animation:headbob 1.6s ease-in-out infinite alternate}
+.thead{animation:tnod 3s ease-in-out infinite alternate}
+.wl{transform-origin:20px 14px;animation:wingl .45s ease-in-out infinite alternate}
+.wr{transform-origin:20px 14px;animation:wingr .45s ease-in-out infinite alternate}
+.capt{left:0;right:0;margin:0 auto;width:min(100%,560px);top:20svh;padding:0 22px;font:400 clamp(30px,8.4vw,46px)/1.15 'Caveat Brush',cursive;color:var(--ink);text-shadow:0 0 10px #fffaf0,0 0 22px #fffaf0,0 2px 0 rgba(255,255,255,.6);z-index:8;pointer-events:none;will-change:transform,opacity;
+ opacity:min(clamp(0,calc((var(--p) - var(--s0))*12),1),clamp(0,calc((var(--s1) - var(--p))*12),1));
+ transform:translateY(calc((var(--s0) + .06 - var(--p))*90px))}
+.capt.lt{color:#fff7e6;text-shadow:0 2px 14px rgba(10,22,44,.7)}
+.capt.wm{color:#6b3a1c;text-shadow:0 0 10px #ffe9cf,0 0 22px #ffe9cf,0 2px 0 rgba(255,255,255,.5)}
+.tint{inset:0;background:rgba(18,32,60,.5);opacity:clamp(0,calc((var(--p) - .25)*1.2),.9);z-index:6;pointer-events:none}
+
+/* ---------- PHOTOS ---------- */
+.wrap{position:relative;width:min(84vw,340px);margin:0 auto}
+.wrap.dl{transform:translateX(calc((.5 - var(--p))*70px))}
+.wrap.dr2{transform:translateX(calc((var(--p) - .5)*70px))}
+.frame{border-radius:170px 170px 28px 28px;overflow:hidden;border:8px solid var(--card);box-shadow:0 18px 40px var(--sh);background:var(--card)}
+.frame img,.pol img{display:block;width:100%;object-fit:cover}
+.frame img{aspect-ratio:4/5;transform:scale(1.14) translateY(calc((.5 - var(--p))*34px))}
+.pol{position:relative;z-index:1;border:8px solid var(--card);border-radius:24px;overflow:hidden;box-shadow:0 18px 40px var(--sh);background:var(--card)}
+.pol.sq img{aspect-ratio:1}
+.pol.tl img{aspect-ratio:4/5}
+.pk{position:absolute;z-index:3;width:120px}
+.el{width:96px}
+.giraffe{position:absolute;left:12px;top:-92px;width:70px;z-index:0;transform:translateY(calc((1 - var(--m))*64px))}
+.cap{font:400 clamp(26px,7vw,34px)/1.25 'Caveat Brush',cursive;max-width:420px;margin:0 auto}
+.bub{position:absolute;left:calc(50% + 44px);bottom:-8px;z-index:4;background:var(--card);padding:4px 14px;border-radius:16px 16px 16px 4px;font:400 22px 'Caveat Brush',cursive;color:#c9763e;box-shadow:0 6px 14px var(--sh)}
+.g2{padding-top:120px}
+.pcap{font:400 clamp(24px,6.6vw,30px)/1.25 'Caveat Brush',cursive;color:#c9763e;max-width:340px;margin:30px auto 46px}
+.pcap small{display:block;font:500 15px/1.5 'Fredoka',sans-serif;color:var(--soft);margin-top:6px}
+.wrap+.cap{margin-top:62px}
+.strip{height:170px;padding:0}
+.log{position:absolute;left:-5%;width:110%;bottom:24%;height:16px;border-radius:10px;background:linear-gradient(#cfae88,#a98960);box-shadow:0 6px 10px var(--sh)}
+.strip .run{bottom:calc(24% + 8px)}
+.strip em{position:absolute;bottom:calc(24% + 14px);font-style:normal;font-size:20px}
+.gh{transform-origin:46px 50px;animation:nod 2.6s ease-in-out infinite alternate}
+.lh{animation:tilt 3s ease-in-out infinite}
+.mouth{transform-box:fill-box;transform-origin:50% 50%}
+.mouth.roar{animation:roar 3s ease-in-out infinite}
+.mouth.yawn{animation:yawn 7s ease-in-out infinite}
+.eL,.eR{transform-box:fill-box}
+.eL{transform-origin:100% 50%;animation:ear 1.8s ease-in-out infinite alternate}
+.eR{transform-origin:0 50%;animation:ear 1.8s ease-in-out infinite alternate}
+.trunkb{transform-origin:60px 66px;animation:trunkB 6s ease-in-out infinite}
+.drb{opacity:0;animation:spray 6s ease-in infinite}
+
+/* ---------- DETAILS (night) ---------- */
+.det{padding:170px 20px 100px;background:linear-gradient(#142a3d,#1b3a30 45%,#19332b);color:#eef3e4}
+.det .stars{opacity:.9}
+.det .moon{position:absolute;left:9%;top:90px;animation:bob 6s ease-in-out infinite}
+.branch{position:absolute;top:-6px;left:-5%;width:110%;height:20px;background:#bfa07c;border-radius:12px;transform:rotate(-1.5deg);z-index:2}
+.eye{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5s infinite}
+.arm{animation:sway 4s ease-in-out infinite alternate}
+.arm.a1{transform-origin:26px 6px}
+.arm.a2{transform-origin:84px 6px;animation-direction:alternate-reverse}
+.card{background:var(--card);border-radius:32px;padding:14px 22px 28px;max-width:380px;margin:20px auto 0;box-shadow:0 18px 40px rgba(0,0,0,.35);position:relative;z-index:1}
+.it{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 0;border-bottom:1px dashed var(--bd);color:var(--ink)}
+.it i{font-style:normal;font-size:24px;flex:none;width:48px;height:48px;border-radius:50%;background:var(--bg2);display:grid;place-items:center}
+.it small{display:block;color:var(--soft);font-size:14px}
+.it b{font-size:20px;font-weight:600}
+.btn{display:inline-block;margin-top:22px;padding:13px 30px;border-radius:99px;background:var(--leaf);color:#173324;font-weight:600;text-decoration:none;box-shadow:0 8px 18px var(--sh)}
+.btn:focus-visible,#mu:focus-visible{outline:3px solid #c9763e;outline-offset:3px}
+.det .join{color:#ffbe86}
+.host{margin-top:36px;font-size:19px;color:#d9e8d6}
+.big{margin-top:6px;font-size:clamp(34px,10vw,46px)}
+.sleepy{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;margin-top:22px}
+.zwrap{position:relative;width:150px}
+.zl{position:absolute;left:34%;top:10%;font:400 24px 'Caveat Brush',cursive;color:#cfe0ff;opacity:0;animation:zup 3.6s ease-in infinite}
+.cd{font:400 clamp(30px,8.4vw,38px)/1.15 'Caveat Brush',cursive;color:#ffe7b0}
+.foot{margin-top:34px;color:#b6cbb7}
+
+/* ---------- FX LAYER ---------- */
+.fx{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.ffg{opacity:calc(.3 + var(--night)*.7)}
+.bfg{opacity:calc(1 - var(--night)*1.7)}
+.lfg{opacity:calc(1 - var(--night)*1.3)}
+.ff{position:absolute;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#fff6c8 0 18%,rgba(242,199,92,.75) 30%,rgba(242,199,92,0) 70%);animation:drift var(--t) ease-in-out infinite alternate}
+.bf{position:absolute;left:-12vw;font-size:22px;font-style:normal;animation:fly var(--t) linear infinite;animation-delay:var(--dl)}
+.lf{position:absolute;top:-30px;font-size:16px;font-style:normal;animation:fall var(--t) linear infinite;animation-delay:var(--dl)}
+#mu{position:fixed;right:14px;bottom:14px;z-index:10;border:0;border-radius:99px;padding:12px 18px;background:var(--card);color:var(--ink);font:500 15px 'Fredoka',sans-serif;box-shadow:0 6px 20px var(--sh);cursor:pointer}
+#mu:not(.on){animation:pulse 2s infinite}
+
+/* ---------- REVEALS ---------- */
+.js .rv{opacity:0;transform:translateY(44px) scale(.95);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--dl,0s)}
+.js .rv.l{transform:translateX(-70px) rotate(-5deg)}
+.js .rv.r{transform:translateX(70px) rotate(5deg)}
+.js .rv.up{transform:translateY(80px)}
+.js .bub.rv{transform:scale(.2)}
+.js .rv.in{opacity:1;transform:none}
+.js .bub.rv.in{transform:rotate(-6deg)}
+.js .rv.in.t1{transform:rotate(-2.5deg)}
+.js .rv.in.t2{transform:rotate(2.5deg)}
+
+/* ---------- KEYFRAMES ---------- */
+@keyframes tsw{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes sway2{from{transform:rotate(-15deg)}to{transform:rotate(15deg)}}
+@keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+@keyframes flap{from{transform:rotate(0)}to{transform:rotate(-30deg)}}
+@keyframes flapfast{from{transform:rotate(14deg)}to{transform:rotate(-55deg)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes bobv{50%{transform:translateY(-12px)}}
+@keyframes hop{50%{transform:translateY(8px)}}
+@keyframes tilt{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes roar{0%,55%,100%{transform:scaleY(.15)}70%,85%{transform:scaleY(1.2)}}
+@keyframes yawn{0%,70%,100%{transform:scaleY(.15)}80%,90%{transform:scaleY(1.5)}}
+@keyframes nod{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes ear{from{transform:scaleX(1)}to{transform:scaleX(.74)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@keyframes drift{from{transform:translate(0,0);opacity:.2}50%{opacity:1}to{transform:translate(var(--x),var(--y));opacity:.3}}
+@keyframes fly{25%{transform:translate(35vw,-30px) rotate(8deg)}50%{transform:translate(65vw,20px) rotate(-8deg)}75%{transform:translate(95vw,-25px) rotate(8deg)}to{transform:translate(125vw,10px)}}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(360deg)}}
+@keyframes scamper{from{transform:rotate(-38deg)}to{transform:rotate(38deg)}}
+@keyframes stride{from{transform:rotate(-17deg)}to{transform:rotate(17deg)}}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+@keyframes tailflick{from{transform:rotate(-6deg)}to{transform:rotate(9deg)}}
+@keyframes headbob{from{transform:rotate(-5deg)}to{transform:rotate(4deg)}}
+@keyframes tnod{from{transform:translateX(0)}to{transform:translateX(4px)}}
+@keyframes chirp{0%,36%,100%{transform:rotate(0)}4%,12%,20%,28%{transform:rotate(26deg)}8%,16%,24%,32%{transform:rotate(0)}}
+@keyframes note{0%,100%{opacity:0;transform:translate(0,0) scale(.6)}6%{opacity:1}52%{opacity:0;transform:translate(var(--nx),-52px) scale(1.15) rotate(var(--nr))}53%{opacity:0}}
+@keyframes trunkAct{0%{transform:rotate(0)}10%{transform:rotate(6deg)}20%{transform:rotate(-3deg)}30%{transform:rotate(0)}42%{transform:rotate(-96deg)}46%{transform:rotate(-90deg)}50%{transform:rotate(-97deg)}54%{transform:rotate(-90deg)}58%{transform:rotate(-97deg)}62%{transform:rotate(-92deg)}70%{transform:rotate(-96deg)}84%,100%{transform:rotate(0)}}
+@keyframes trunkB{0%{transform:rotate(0)}12%{transform:rotate(8deg)}24%{transform:rotate(-5deg)}36%{transform:rotate(0)}46%{transform:rotate(-100deg)}52%{transform:rotate(-92deg)}58%{transform:rotate(-101deg)}64%{transform:rotate(-93deg)}72%{transform:rotate(-100deg)}86%,100%{transform:rotate(0)}}
+@keyframes spray{0%,43%{opacity:0;transform:translate(0,0)}46%{opacity:1}56%{opacity:1;transform:translate(calc(var(--dx)*.6),var(--dy))}70%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 34px))}100%{opacity:0}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.07)}}
+@keyframes hb{0%,100%{transform:translateY(0)}50%{transform:translateY(1.6px)}}
+@keyframes twinkle{from{opacity:.2}to{opacity:1}}
+@keyframes zup{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(26px,-40px) scale(1.25)}}
+@keyframes spinr{to{transform:rotate(360deg)}}
+@keyframes bushwave{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
+@keyframes wingl{from{transform:rotate(-24deg)}to{transform:rotate(16deg)}}
+@keyframes wingr{from{transform:rotate(24deg)}to{transform:rotate(-16deg)}}
+@keyframes autorun{0%{transform:translateX(-120px)}58%,100%{transform:translateX(calc(100vw + 40px))}}
+@keyframes autofly{0%{transform:translateX(-80px)}100%{transform:translateX(calc(100vw + 80px))}}
+
+/* keep this last */
+.sc:not(.live) *{animation-play-state:paused}
+
+</style></head><body>
+<div class="fx" id="fx" aria-hidden="true"></div>
+<button id="mu" aria-label="Toggle jungle sound"><span>🎵</span> <span>Play jungle sound</span></button>
+<main>
+
+<!-- ========== HERO ========== -->
+<section class="hero sc" data-scene="top">
+<div id="vines" aria-hidden="true"></div>
+<div class="swing mk" aria-hidden="true"><svg viewBox="0 0 120 260" width="84"><path d="M60 0V128" stroke="var(--vn)" stroke-width="4"/><g fill="none" stroke="#c9976a" stroke-width="9" stroke-linecap="round"><path d="M44 190Q30 150 58 126"/><path d="M76 190Q90 150 62 126"/><path class="tail" d="M74 224Q118 236 104 192Q99 176 112 172" stroke-width="7"/></g><ellipse cx="46" cy="234" rx="9" ry="7" fill="#c9976a"/><ellipse cx="74" cy="234" rx="9" ry="7" fill="#c9976a"/><ellipse cx="60" cy="205" rx="22" ry="30" fill="#c9976a"/><ellipse cx="60" cy="212" rx="14" ry="20" fill="#f1d9bd"/><circle cx="60" cy="156" r="24" fill="#c9976a"/><circle cx="36" cy="156" r="9" fill="#c9976a"/><circle cx="84" cy="156" r="9" fill="#c9976a"/><circle cx="36" cy="156" r="5" fill="#f1d9bd"/><circle cx="84" cy="156" r="5" fill="#f1d9bd"/><ellipse cx="60" cy="163" rx="16" ry="13" fill="#f1d9bd"/><circle class="eye" cx="52" cy="154" r="3" fill="#4a3a2c"/><circle class="eye" cx="68" cy="154" r="3" fill="#4a3a2c"/><circle cx="60" cy="161" r="2" fill="#4a3a2c"/><path d="M53 167Q60 173 67 167" stroke="#4a3a2c" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div>
+<div class="ht">
+<p class="eyebrow rv">Calling all loved ones to</p>
+<h1 class="rv" style="--dl:.15s">Ridhaansh’s</h1>
+<p class="sub rv" style="--dl:.3s">1st Birthday</p>
+<span class="pill rv" style="--dl:.45s">🌿 The Wild One 🌿</span>
+<p class="join rv" style="--dl:.6s">Join the wild adventure</p>
+</div>
+<div class="autobird" style="top:22%" aria-hidden="true"><div class="bobv" data-art="bird:34"></div></div>
+<div class="autobird" style="top:30%;animation-delay:-9s;animation-duration:30s" aria-hidden="true"><div class="bobv" style="animation-duration:2s" data-art="bird:24"></div></div>
+<div class="parrot" aria-hidden="true" data-art="parrot:1:80"></div>
+<div class="autorun" aria-hidden="true"><div class="auto" data-art="sq:84"></div></div>
+<a class="hint" href="#walk1">Scroll down</a>
+<svg class="bush" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q30 10 60 40T120 36T180 40T240 34T300 40T360 36T400 40V80H0z" fill="var(--leaf2)"/><path d="M0 58Q40 30 80 58T160 56T240 58T320 54T400 58V80H0z" fill="var(--leaf)"/></svg>
+</section>
+
+<!-- ========== SCENE A : the jungle wakes up ========== -->
+<section class="pin sc" id="walk1" data-scene="pin" aria-label="Animals on their way to the party">
+<div class="stage">
+ <div class="sky a"></div>
+ <div class="sun"><i class="rays"></i></div>
+ <div class="layer far" id="farA" style="z-index:1"></div>
+ <div class="layer mid" id="midA" style="z-index:2"></div>
+ <div class="vb" id="vinesA"></div>
+ <div class="ground" style="z-index:4"></div>
+ <div class="layer tuf" id="tufA" style="z-index:5"></div>
+
+ <div class="run r" style="--a:.02;--b:1.7;--w0:90px;top:13svh;z-index:7"><div class="bobv" data-art="parrot:0:90"></div></div>
+ <div class="run r" style="--a:-.1;--b:1.5;--w0:40px;top:24svh;z-index:7;color:var(--soft)"><div class="bobv" data-art="bird:40"></div></div>
+ <div class="run r" style="--a:-.25;--b:1.6;--w0:30px;top:28svh;z-index:7;color:var(--soft)"><div class="bobv" style="animation-delay:-.6s" data-art="bird:30"></div></div>
+
+ <div class="run r" style="--a:-.04;--b:1.12;--w0:270px;bottom:calc(var(--gh)*.5);z-index:6" data-art="ele:270"></div>
+ <div class="run r" style="--a:.04;--b:1.5;--w0:92px;bottom:calc(var(--gh)*.62);z-index:7" data-art="sq:92"></div>
+ <div class="run l" style="--a:1.15;--b:-1.55;--w0:84px;bottom:calc(var(--gh)*.2);z-index:7" data-art="sq:84"></div>
+ <div class="run r" style="--a:-.35;--b:1.5;--w0:70px;bottom:calc(var(--gh)*.78);z-index:5" data-art="sq:70"></div>
+ <div class="run l" style="--a:1.5;--b:-1.45;--w0:76px;bottom:calc(var(--gh)*.38);z-index:7" data-art="sq:76"></div>
+
+ <p class="capt" style="--s0:.03;--s1:.33">Shhh… the jungle is waking up 🌿</p>
+ <p class="capt" style="--s0:.38;--s1:.68">The squirrels are racing to the party!</p>
+ <p class="capt" style="--s0:.72;--s1:1.05">…and a very special elephant is on his way 🐘</p>
+</div>
+</section>
+
+<!-- ========== PHOTO 1 ========== -->
+<section id="photo" class="sc" data-scene="pass">
+<div class="wrap dl">
+<div class="frame rv"><img src="photo1.jpg" loading="lazy" decoding="async" alt="Ridhaansh roaring in his bear pyjamas" style="object-position:50% 22%"></div>
+<div class="pk" style="left:calc(50% - 60px);bottom:-48px"><div class="rv up" style="--dl:.5s" data-art="lion:roar:120"></div></div>
+<span class="bub rv" style="--dl:1.1s">Roarrr!</span>
+</div>
+<p class="cap rv">A little roar, a lot of joy…<br>our little cub is turning <b style="color:#c9763e">ONE!</b></p>
+</section>
+
+<!-- ========== STRIP 1 ========== -->
+<section class="strip sc" data-scene="pass" aria-hidden="true">
+<div class="log"></div><em style="left:12%">🌰</em><em style="left:46%">🍃</em><em style="left:80%">🌰</em>
+<div class="run r" style="--a:-.1;--b:1.4;--w0:90px" data-art="sq:90"></div>
+<div class="run l" style="--a:1.2;--b:-1.45;--w0:80px" data-art="sq:80"></div>
+</section>
+
+<!-- ========== PHOTOS 2 & 3 ========== -->
+<section class="g2 sc" data-scene="pass">
+<div class="wrap dr2">
+<div class="giraffe" aria-hidden="true"><div class="rv up" style="--dl:.4s" data-art="giraffe:70"></div></div>
+<div class="pol tl rv l t1"><img src="photo2.jpg" loading="lazy" decoding="async" alt="Ridhaansh sitting among green leaves" style="object-position:50% 28%"></div>
+<div class="pk el" style="right:-16px;bottom:-34px"><div class="rv" style="--dl:.6s" data-art="eleb:96"></div></div>
+</div>
+<p class="pcap rv">365 days of giggles, cuddles<br>&amp; tiny adventures 🐾<small>Those big curious eyes have been exploring the world for one whole year</small></p>
+<div class="wrap dl">
+<div class="pol sq rv r t2"><img src="photo3.jpg" loading="lazy" decoding="async" alt="Ridhaansh lifted up high among the trees" style="object-position:62% 30%"></div>
+</div>
+<p class="pcap rv">Lifted high on a whole lot of love 💛<small>Come celebrate our little wild one as he turns one!</small></p>
+</section>
+
+<!-- ========== STRIP 2 ========== -->
+<section class="strip sc" data-scene="pass" aria-hidden="true">
+<div class="log"></div><em style="left:22%">🍃</em><em style="left:58%">🌰</em><em style="left:88%">🍃</em>
+<div class="run l" style="--a:1.1;--b:-1.4;--w0:90px" data-art="sq:90"></div>
+<div class="run r" style="--a:-.2;--b:1.5;--w0:80px" data-art="sq:80"></div>
+<div class="run r" style="--a:-.5;--b:1.7;--w0:64px;bottom:calc(24% + 8px)" data-art="sq:64"></div>
+</section>
+
+<!-- ========== SCENE B : sundown ========== -->
+<section class="pin sc" id="walk2" data-scene="pin" style="height:230svh" aria-label="The jungle goes to sleep">
+<div class="stage">
+ <div class="sky a"></div>
+ <div class="sky dusk"></div>
+ <div class="sky night"></div>
+ <div class="stars" id="starsB"></div>
+ <div class="sun set"><i class="rays"></i></div>
+ <div class="moon mb"></div>
+ <div class="layer far" id="farB" style="z-index:1"></div>
+ <div class="layer mid" id="midB" style="z-index:2"></div>
+ <div class="vb" id="vinesB"></div>
+ <div class="ground" style="z-index:4"></div>
+ <div class="layer tuf" id="tufB" style="z-index:5"></div>
+
+ <div class="run r tort" style="--a:.08;--b:.6;--w0:110px;bottom:calc(var(--gh)*.3);z-index:7" data-art="tort:110"></div>
+ <div class="run r" style="--a:-.5;--b:1.5;--w0:180px;bottom:calc(var(--gh)*.55);z-index:7" data-art="cubw:180"></div>
+ <div class="run l" style="--a:1.25;--b:-1.2;--w0:80px;bottom:calc(var(--gh)*.8);z-index:5" data-art="sq:80"></div>
+
+ <div class="tint"></div>
+ <p class="capt wm" style="--s0:.03;--s1:.3">The sun is going down… 🌅</p>
+ <p class="capt lt" style="--s0:.36;--s1:.66">Even the jungle is getting sleepy 🌙</p>
+ <p class="capt lt" style="--s0:.72;--s1:1.05">Sweet dreams, little wild one 💤</p>
+</div>
+</section>
+
+<!-- ========== DETAILS ========== -->
+<section class="det sc" data-scene="pass">
+<div class="stars" id="starsD"></div>
+<div class="moon" aria-hidden="true"></div>
+<div class="branch" aria-hidden="true"></div>
+<div class="swing sl" aria-hidden="true" data-art="sloth:88"></div>
+<p class="join rv" style="margin-top:0">Save the date</p>
+<div class="card">
+<div class="it rv"><i>📅</i><div><small>Date</small><b>Tuesday, 29th December</b></div></div>
+<div class="it rv" style="--dl:.15s"><i>🕠</i><div><small>Time</small><b>5:30 – 8 PM</b></div></div>
+<div class="it rv" style="--dl:.3s"><i>📍</i><div><small>Place</small><b>The Orris Villa</b></div></div>
+<a class="btn rv" style="--dl:.45s" href="https://share.google/7Vj0FLWcRP20Zz2tX" target="_blank" rel="noopener">Get directions</a>
+</div>
+<p class="host rv">Hosted by <b>Shilpa &amp; Ahil</b></p>
+<p class="join big rv">Join the wild adventure</p>
+<div class="sleepy rv">
+ <div class="zwrap" aria-hidden="true"><span data-art="cubz:150"></span><i class="zl">z</i><i class="zl" style="animation-delay:1.2s;left:42%">Z</i><i class="zl" style="animation-delay:2.4s;left:30%">z</i></div>
+ <p class="cd" id="cd"></p>
+</div>
+<p class="foot rv">🐾 Can’t wait to see you there 🐾</p>
+</section>
+</main>
+
+<script>
+const R=(a,b)=>a+Math.random()*(b-a),$=id=>document.getElementById(id),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+let _s=7;const rnd=()=>{_s=(_s*16807)%2147483647;return(_s-1)/2147483646};
+const root=document.documentElement,reduce=false;
+
+/* ---------- ARTWORK (inline SVG, injected so each animal is defined once) ---------- */
+const lionHead=m=>{
+ const eyes=m==='sleep'?'<path d="M42 52q7 7 14 0M64 52q7 7 14 0" stroke="#4a3a2c" stroke-width="3" fill="none" stroke-linecap="round"/>':'<circle cx="50" cy="52" r="3.2" fill="#4a3a2c"/><circle cx="70" cy="52" r="3.2" fill="#4a3a2c"/>';
+ const mouth=m==='sleep'?'<path d="M54 72q6 5 12 0" stroke="#b85c5c" stroke-width="2.6" fill="none" stroke-linecap="round"/>':`<ellipse class="mouth ${m}" cx="60" cy="76" rx="8" ry="6" fill="#b85c5c"/>`;
+ return `<g fill="#efab62"><circle cx="60" cy="52" r="40"/><circle cx="22" cy="42" r="14"/><circle cx="98" cy="42" r="14"/><circle cx="30" cy="76" r="14"/><circle cx="90" cy="76" r="14"/><circle cx="60" cy="14" r="14"/><circle cx="36" cy="18" r="13"/><circle cx="84" cy="18" r="13"/></g><circle cx="42" cy="30" r="9" fill="#f7c58e"/><circle cx="78" cy="30" r="9" fill="#f7c58e"/><circle cx="42" cy="30" r="4.5" fill="#f3b9ae"/><circle cx="78" cy="30" r="4.5" fill="#f3b9ae"/><circle cx="60" cy="56" r="28" fill="#f9dca8"/><ellipse cx="60" cy="68" rx="15" ry="11" fill="#fff3dc"/>${eyes}<circle cx="42" cy="62" r="5" fill="#f3b9ae" opacity=".6"/><circle cx="78" cy="62" r="5" fill="#f3b9ae" opacity=".6"/>${mouth}<path d="M55 61h10l-5 6z" fill="#e89a8f"/>`;
+};
+const leg=(d,c,w,cls='')=>`<path class="leg ${cls}" d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+const ART={
+ lion:(m,w)=>`<svg viewBox="0 0 120 100" width="${w}" class="lh">${lionHead(m)}</svg>`,
+ sq:(w=100)=>`<svg viewBox="0 0 130 100" width="${w}" style="--fo:65px 50px"><g class="face"><g class="hop">
+  <g class="stail"><path d="M36 74C6 80-6 42 12 22C28 6 50 14 46 36C44 48 42 60 46 68Z" fill="#d98a4a"/><path d="M32 66C14 64 8 44 18 32C26 24 38 28 36 40" fill="none" stroke="#f0b27a" stroke-width="5" stroke-linecap="round"/></g>
+  ${leg('M50 74L42 91','#b86f35',7,'rv2')}${leg('M78 76L86 91','#b86f35',7)}
+  <ellipse cx="62" cy="62" rx="27" ry="20" fill="#d98a4a"/><ellipse cx="70" cy="68" rx="15" ry="12" fill="#f6dcb8"/>
+  ${leg('M56 76L50 92','#d98a4a',8)}${leg('M84 76L92 92','#d98a4a',8,'rv2')}
+  <circle cx="92" cy="46" r="15" fill="#d98a4a"/><ellipse cx="86" cy="31" rx="5" ry="8" fill="#d98a4a" transform="rotate(-12 86 31)"/><ellipse cx="86" cy="32" rx="2.5" ry="5" fill="#f3b9ae" transform="rotate(-12 86 32)"/>
+  <ellipse cx="102" cy="52" rx="9" ry="6.5" fill="#f6dcb8"/><circle cx="109" cy="50" r="2.6" fill="#4a3a2c"/><circle cx="96" cy="42" r="2.8" fill="#3a2c22"/><circle cx="97" cy="41" r=".9" fill="#fff"/><circle cx="99" cy="53" r="3.2" fill="#f3b9ae" opacity=".6"/>
+  <g transform="translate(104 68)"><ellipse rx="6" ry="7.5" fill="#c98b52"/><path d="M-7 -3a7 5 0 0 1 14 0z" fill="#8a5a33"/></g>
+ </g></g></svg>`,
+ ele:(w=260)=>`<svg viewBox="0 0 270 170" width="${w}" style="--fo:135px 80px"><g class="face"><g class="hop slow">
+  <g class="eleg" style="transform-origin:51px 106px"><rect x="40" y="102" width="24" height="50" rx="11" fill="#9fb0c8"/></g>
+  <g class="eleg rv2" style="transform-origin:119px 106px"><rect x="108" y="102" width="24" height="50" rx="11" fill="#9fb0c8"/></g>
+  <g class="etail"><path d="M36 74C20 76 18 96 25 108" stroke="#a9b9cf" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="25" cy="110" r="5" fill="#8c9db5"/></g>
+  <ellipse cx="98" cy="82" rx="66" ry="44" fill="#b9c7da"/>
+  <g class="eleg rv2" style="transform-origin:76px 106px"><rect x="64" y="102" width="24" height="50" rx="11" fill="#b9c7da"/><circle cx="76" cy="146" r="2.4" fill="#f1e6e0"/></g>
+  <g class="eleg" style="transform-origin:146px 106px"><rect x="134" y="102" width="24" height="50" rx="11" fill="#b9c7da"/><circle cx="146" cy="146" r="2.4" fill="#f1e6e0"/></g>
+  <circle cx="172" cy="70" r="31" fill="#c5d2e3"/>
+  <g class="etrunk"><path d="M184 84C204 90 207 114 198 134C195 141 204 143 207 135" stroke="#c5d2e3" stroke-width="17" stroke-linecap="round" fill="none"/></g>
+  <ellipse class="eear" cx="156" cy="70" rx="21" ry="27" fill="#a6b6cd"/>
+  <circle cx="182" cy="62" r="3.4" fill="#4a4a5a"/><circle cx="183" cy="61" r="1" fill="#fff"/><circle cx="176" cy="78" r="5" fill="#f3b9ae" opacity=".6"/>
+  <path d="M158 44L172 12L186 44Z" fill="#f7d98b"/><path d="M163 33H181" stroke="#f3b9ae" stroke-width="3" stroke-linecap="round"/><circle cx="172" cy="10" r="4.6" fill="#f3b9ae"/>
+  <circle class="dr" cx="236" cy="58" r="3.4" fill="#8fd0ee" style="--dx:34px;--dy:-30px"/><circle class="dr" cx="236" cy="58" r="2.6" fill="#a9ddf3" style="--dx:44px;--dy:-14px;animation-delay:.12s"/><circle class="dr" cx="236" cy="58" r="3" fill="#8fd0ee" style="--dx:22px;--dy:-40px;animation-delay:.22s"/><circle class="dr" cx="236" cy="58" r="2.2" fill="#a9ddf3" style="--dx:50px;--dy:-24px;animation-delay:.3s"/><circle class="dr" cx="236" cy="58" r="2.8" fill="#8fd0ee" style="--dx:30px;--dy:-48px;animation-delay:.4s"/>
+ </g></g></svg>`,
+ eleb:(w=96)=>`<svg viewBox="0 0 120 120" width="${w}"><ellipse class="eL" cx="24" cy="54" rx="22" ry="26" fill="#b9c7da"/><ellipse class="eR" cx="96" cy="54" rx="22" ry="26" fill="#b9c7da"/><circle cx="60" cy="54" r="34" fill="#c9d6e6"/><g class="trunkb"><path d="M60 66Q58 100 74 106" stroke="#c9d6e6" stroke-width="17" stroke-linecap="round" fill="none"/></g><circle cx="48" cy="46" r="3" fill="#4a4a5a"/><circle cx="72" cy="46" r="3" fill="#4a4a5a"/><circle cx="40" cy="60" r="5" fill="#f3b9ae" opacity=".6"/><circle cx="80" cy="60" r="5" fill="#f3b9ae" opacity=".6"/><path d="M46 26L60 -6L74 26Z" fill="#f7d98b"/><path d="M51 14H69" stroke="#f3b9ae" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="-7" r="4.6" fill="#f3b9ae"/>
+  <circle class="drb" cx="100" cy="44" r="3.2" fill="#8fd0ee" style="--dx:26px;--dy:-26px"/><circle class="drb" cx="100" cy="44" r="2.4" fill="#a9ddf3" style="--dx:34px;--dy:-10px;animation-delay:.12s"/><circle class="drb" cx="100" cy="44" r="2.8" fill="#8fd0ee" style="--dx:16px;--dy:-34px;animation-delay:.24s"/><circle class="drb" cx="100" cy="44" r="2.2" fill="#a9ddf3" style="--dx:38px;--dy:-22px;animation-delay:.34s"/></svg>`,
+ parrot:(perch,w=84)=>`<div class="pw ${perch==='1'?'':'flyp'}"><svg viewBox="0 0 90 110" width="${w}">${perch==='1'?'<rect y="98" width="90" height="8" rx="4" fill="#b99a78"/>':''}<path d="M36 84L22 108 38 94 44 110 50 86z" fill="#f3b9ae"/><ellipse cx="46" cy="60" rx="22" ry="32" fill="#8fd1c4"/><ellipse cx="44" cy="68" rx="13" ry="22" fill="#d4efe6"/><ellipse class="wing" cx="62" cy="58" rx="9" ry="24" fill="#f7d98b"/><g class="phead"><circle cx="44" cy="28" r="17" fill="#8fd1c4"/><path d="M40 14Q46 0 58 8Q52 14 50 20z" fill="#f3b9ae"/><path d="M54 24Q74 22 68 38L54 34z" fill="#f4a85f"/><g class="lowbeak"><path d="M54 34L68 38Q64 48 54 42z" fill="#e8913f"/></g><circle cx="46" cy="25" r="4.5" fill="#fff"/><circle cx="47" cy="25" r="2.2" fill="#333"/><circle cx="36" cy="34" r="4" fill="#f3b9ae" opacity=".6"/></g></svg><i class="nt" style="left:82%;top:6%;--nx:16px;--nr:14deg;color:#e0a43a">♪</i><i class="nt" style="left:90%;top:20%;--nx:20px;--nr:-12deg;color:#e07a8a;animation-delay:.25s">♫</i><i class="nt" style="left:78%;top:-4%;--nx:8px;--nr:8deg;color:#5aa9a0;animation-delay:.5s">♪</i></div>`,
+ giraffe:(w=70)=>`<svg viewBox="0 0 90 150" width="${w}"><rect x="34" y="56" width="24" height="94" fill="#f7dc96"/><circle cx="46" cy="82" r="5" fill="#e5b66a"/><circle cx="40" cy="108" r="6" fill="#e5b66a"/><circle cx="52" cy="132" r="5" fill="#e5b66a"/><g class="gh"><path d="M38 24L36 10M54 24L56 10" stroke="#b98a52" stroke-width="3" stroke-linecap="round"/><circle cx="36" cy="9" r="3.5" fill="#b98a52"/><circle cx="56" cy="9" r="3.5" fill="#b98a52"/><ellipse cx="25" cy="34" rx="9" ry="4" transform="rotate(-25 25 34)" fill="#f7dc96"/><ellipse cx="67" cy="34" rx="9" ry="4" transform="rotate(25 67 34)" fill="#f7dc96"/><ellipse cx="46" cy="40" rx="20" ry="18" fill="#f7dc96"/><circle cx="52" cy="29" r="3.5" fill="#e5b66a"/><ellipse cx="46" cy="51" rx="12" ry="9" fill="#f9e8bd"/><circle cx="42" cy="51" r="1.6" fill="#b8894a"/><circle cx="50" cy="51" r="1.6" fill="#b8894a"/><circle class="eye" cx="38" cy="37" r="3" fill="#4a3a2c"/><circle class="eye" cx="54" cy="37" r="3" fill="#4a3a2c"/></g></svg>`,
+ sloth:(w=88)=>`<svg viewBox="0 0 110 170" width="${w}" style="margin-top:6px"><g class="arm a1"><path d="M32 96Q20 50 26 6" stroke="#b7a28b" stroke-width="11" stroke-linecap="round" fill="none"/></g><g class="arm a2"><path d="M78 96Q90 50 84 6" stroke="#b7a28b" stroke-width="11" stroke-linecap="round" fill="none"/></g><ellipse cx="42" cy="152" rx="9" ry="6" fill="#b7a28b"/><ellipse cx="68" cy="152" rx="9" ry="6" fill="#b7a28b"/><ellipse cx="55" cy="118" rx="30" ry="36" fill="#c9b8a3"/><ellipse cx="55" cy="124" rx="18" ry="24" fill="#e1d4c2"/><circle cx="55" cy="78" r="26" fill="#d9ccb8"/><ellipse cx="42" cy="76" rx="9" ry="7" fill="#9a8672" transform="rotate(-20 42 76)"/><ellipse cx="68" cy="76" rx="9" ry="7" fill="#9a8672" transform="rotate(20 68 76)"/><circle class="eye" cx="42" cy="76" r="2.6" fill="#2f241b"/><circle class="eye" cx="68" cy="76" r="2.6" fill="#2f241b"/><ellipse cx="55" cy="86" rx="5" ry="3.5" fill="#4a3a2c"/><path d="M48 92Q55 98 62 92" stroke="#4a3a2c" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
+ cubw:(w=180)=>`<svg viewBox="0 0 190 125" width="${w}" style="--fo:95px 62px"><g class="face"><g class="hop">
+  <g class="ctail"><path d="M30 70C12 66 8 46 20 40" stroke="#efab62" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="19" cy="38" r="8" fill="#c9763e"/></g>
+  ${leg('M58 88v24','#d9893d',13)}${leg('M104 88v24','#d9893d',13,'rv2')}
+  <ellipse cx="72" cy="74" rx="46" ry="27" fill="#efab62"/><ellipse cx="78" cy="86" rx="28" ry="13" fill="#f9dca8"/>
+  ${leg('M46 90v24','#efab62',14,'rv2')}${leg('M92 90v24','#efab62',14)}
+  <g class="nod"><g transform="translate(72 8) scale(.86)">${lionHead('yawn')}</g></g>
+ </g></g></svg>`,
+ cubz:(w=150)=>`<svg viewBox="0 0 175 115" width="${w}"><ellipse cx="88" cy="105" rx="76" ry="9" fill="#5f9770" opacity=".9"/><ellipse cx="60" cy="104" rx="32" ry="6" fill="#7fb48c"/><g class="breathe" style="transform-origin:104px 100px"><path d="M146 84C168 84 172 60 156 55" stroke="#efab62" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="156" cy="54" r="8" fill="#c9763e"/><ellipse cx="104" cy="78" rx="50" ry="25" fill="#efab62"/><ellipse cx="130" cy="98" rx="13" ry="7" fill="#f9dca8"/></g><g class="hb"><g transform="translate(6 18) scale(.92)">${lionHead('sleep')}</g></g><ellipse cx="48" cy="100" rx="12" ry="7" fill="#f9dca8"/><ellipse cx="76" cy="102" rx="12" ry="7" fill="#f9dca8"/></svg>`,
+ tort:(w=110)=>`<svg viewBox="0 0 130 80" width="${w}" style="--fo:65px 40px"><g class="face"><g class="hop slow">
+  ${leg('M36 60v14','#b9c98a',10)}${leg('M88 60v14','#b9c98a',10,'rv2')}
+  <path d="M14 62C14 14 110 14 110 62Z" fill="#7fb48c"/><path d="M40 62L46 30M62 62V22M84 62L78 30M26 44Q62 32 100 44" stroke="#5f9770" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="10" y="58" width="104" height="9" rx="4.5" fill="#d9c58a"/>
+  ${leg('M50 66v10','#c8d89a',10,'rv2')}${leg('M74 66v10','#c8d89a',10)}
+  <g class="thead"><rect x="108" y="46" width="12" height="14" rx="6" fill="#c8d89a"/><circle cx="120" cy="48" r="11" fill="#c8d89a"/><circle cx="124" cy="45" r="2.2" fill="#3a2c22"/><circle cx="124" cy="53" r="3" fill="#f3b9ae" opacity=".6"/><path d="M119 53q4 3 8 0" stroke="#3a2c22" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>
+  <path d="M12 60l-8 4 8 3z" fill="#b9c98a"/>
+ </g></g></svg>`,
+ bird:(w=34)=>`<svg viewBox="0 0 40 24" width="${w}"><g class="wl"><path d="M20 14Q10 0 0 6Q10 6 20 16Z" fill="currentColor"/></g><g class="wr"><path d="M20 14Q30 0 40 6Q30 6 20 16Z" fill="currentColor"/></g><ellipse cx="20" cy="15" rx="4.4" ry="3.2" fill="currentColor"/></svg>`
+};
+document.querySelectorAll('[data-art]').forEach(e=>{const [k,...a]=e.dataset.art.split(':');e.innerHTML=ART[k](...a)});
+
+/* ---------- PROCEDURAL SCENERY ---------- */
+function vines(el,list){list.forEach(([x,h],i)=>{const v=document.createElement('div');v.className='vine';v.style.cssText=`left:${x}%;animation-delay:-${i*.8}s;animation-duration:${4+i%3}s`;let l='';for(let y=30,n=0;y<h-8;y+=32,n++){const s=n%2?1:-1;l+=`<ellipse cx="${s*12}" cy="${y}" rx="14" ry="7" transform="rotate(${-s*35} ${s*12} ${y})" fill="var(--leaf${n%2?'':'2'})"/>`}v.innerHTML=`<div class="vi"><svg viewBox="-20 0 40 ${h}" width="40" height="${h}"><path d="M0 0Q8 ${h/3} 0 ${h*.6}T0 ${h}" stroke="var(--vn)" stroke-width="3" fill="none"/>${l}</svg></div>`;el.append(v)})}
+function trees(el,n,o){let h='';for(let i=0;i<n;i++){const x=(i+rnd()*.7)/n*100,H=o.h1+rnd()*(o.h2-o.h1),d=(4+rnd()*3).toFixed(1);const vn=rnd()>.4?`<g><path d="M28 108Q22 136 30 168" stroke="${o.v}" stroke-width="3" fill="none"/><ellipse cx="30" cy="170" rx="5" ry="3" fill="${o.v}"/></g>`:'';h+=`<div class="tree" style="left:${x.toFixed(1)}%;height:${H.toFixed(1)}svh;bottom:${o.b};animation-delay:-${d}s"><svg viewBox="0 0 120 220"><path d="M53 220L57 96h8l4 124z" fill="${o.t}"/><g><circle cx="60" cy="74" r="42" fill="${o.c1}"/><circle cx="32" cy="98" r="30" fill="${o.c2}"/><circle cx="90" cy="96" r="32" fill="${o.c2}"/><circle cx="60" cy="48" r="30" fill="${o.c1}"/></g>${vn}</svg></div>`}el.innerHTML=h}
+function tufts(el,n){let h='';for(let i=0;i<n;i++){const x=i/n*100+rnd()*3,s=.8+rnd()*.8;h+=`<svg class="tuft" viewBox="0 0 30 26" style="left:${x.toFixed(1)}%;bottom:calc(var(--gh)*${(.04+rnd()*.8).toFixed(2)});width:${(28*s).toFixed(0)}px;animation-delay:-${(rnd()*3).toFixed(1)}s"><path d="M4 26Q6 12 2 2M15 26Q15 8 15 0M26 26Q24 12 28 2" stroke="#5f9770" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>`}el.innerHTML=h}
+function stars(el,n){let h='';for(let i=0;i<n;i++){const s=R(1.5,3.6).toFixed(1);h+=`<i style="left:${R(1,99).toFixed(1)}%;top:${R(2,92).toFixed(1)}%;width:${s}px;height:${s}px;animation-delay:-${R(0,4).toFixed(1)}s;animation-duration:${R(2.2,4.6).toFixed(1)}s"></i>`}el.innerHTML=h}
+vines($('vines'),[[3,190],[15,120],[29,100],[63,95],[78,230],[90,160],[98,110]]);
+const treeSet=(far,mid)=>{trees($(far[0]),9,{h1:46,h2:62,c1:'var(--leaf2)',c2:'#cfe6c9',t:'#c4d3b9',v:'var(--leaf2)',b:'calc(var(--gh) - 2svh)',wk:.12});trees($(mid[0]),7,{h1:58,h2:78,c1:'var(--leaf)',c2:'#7fb48c',t:'#a38a68',v:'var(--vn)',b:'calc(var(--gh) - 3svh)',wk:.22})};
+treeSet(['farA'],['midA']);treeSet(['farB'],['midB']);
+tufts($('tufA'),12);tufts($('tufB'),12);
+vines($('vinesA'),[[4,150],[22,100],[47,85],[70,120],[91,170]]);
+vines($('vinesB'),[[8,130],[30,90],[58,110],[82,150]]);
+stars($('starsB'),22);stars($('starsD'),28);
+
+/* ---------- AMBIENT FX LAYER ---------- */
+const fx=$('fx');fx.innerHTML='<div class="ffg"></div><div class="bfg"></div><div class="lfg"></div>';
+const grp=c=>fx.querySelector(c);
+for(let i=0;i<10;i++){const e=document.createElement('i');e.className='ff';e.style.cssText=`left:${R(2,98)}%;top:${R(5,95)}%;--t:${R(5,10)}s;--x:${R(-40,40)}px;--y:${R(-60,40)}px;animation-delay:-${R(0,6)}s`;grp('.ffg').append(e)}
+for(let i=0;i<2;i++){const e=document.createElement('i');e.className='bf';e.textContent='🦋';e.style.cssText=`top:${R(10,75)}%;--t:${R(15,24)}s;--dl:${i*9}s`;grp('.bfg').append(e)}
+for(let i=0;i<5;i++){const e=document.createElement('i');e.className='lf';e.textContent='🍃';e.style.cssText=`left:${R(0,100)}%;--t:${R(11,20)}s;--dl:-${R(0,12)}s`;grp('.lfg').append(e)}
+
+/* ---------- SCROLL ENGINE ----------
+   One rAF loop: writes each scene's progress (--p, 0→1) and "mid-ness" (--m) as CSS variables,
+   plus wind (--w) from scroll speed. Everything visual is CSS calc() on transform/opacity.
+   Scenes off-screen get animations paused (class .live). Animals only run their legs while you scroll. */
+const PV='.ht,.layer,.run,.capt,.sun,.moon,.sky,.stars,.tint,.wrap,.giraffe,.frame img';
+const scenes=[...document.querySelectorAll('.sc[data-scene]')].map(el=>({el,k:el.dataset.scene,c:[...el.querySelectorAll(PV)],p:-1,live:null}));
+const walk2=$('walk2');let lastY=scrollY,moved=0,busy=false,up=false,scl=false;
+function measure(){
+ const vh=innerHeight;
+ for(const s of scenes){
+  const r=s.el.getBoundingClientRect(),live=r.bottom>-80&&r.top<vh+80;
+  if(live!==s.live){s.live=live;s.el.classList.toggle('live',live)}
+  if(!live&&s.p>=0)continue;
+  const p=clamp(s.k==='pin'?-r.top/Math.max(1,r.height-vh):s.k==='top'?-r.top/Math.max(1,r.height):(vh-r.top)/(vh+r.height));
+  if(Math.abs(p-s.p)<.0008)continue;
+  s.p=p;const ps=p.toFixed(4),ms=(1-Math.abs(2*p-1)).toFixed(3);
+  for(const c of s.c){c.style.setProperty('--p',ps);c.style.setProperty('--m',ms)}
+  if(s.el===walk2)fx.style.setProperty('--night',p.toFixed(3));
+ }
+}
+function frame(now){
+ const y=scrollY,dy=y-lastY;lastY=y;
+ if(dy){moved=now;if(Math.abs(dy)>1&&(dy<0)!==up){up=dy<0;root.classList.toggle('up',up)}}
+ const sc=now-moved<160;if(sc!==scl){scl=sc;root.classList.toggle('scrolling',sc)}
+ measure();
+ if(sc)requestAnimationFrame(frame);else busy=false;
+}
+const kick=()=>{if(!busy){busy=true;moved=performance.now();requestAnimationFrame(frame)}};
+addEventListener('scroll',kick,{passive:true});addEventListener('resize',()=>{scenes.forEach(s=>s.p=-1);kick()});measure();
+
+/* ---------- SCROLL-TRIGGERED REVEALS ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+/* ---------- COUNTDOWN ---------- */
+const d=Math.ceil((new Date(2026,11,29,17,30)-new Date())/864e5),cd=$('cd');
+if(d>1)cd.textContent=d+' sleeps to go!';else if(d===1)cd.textContent='Just 1 more sleep!';else cd.closest('.sleepy').querySelector('.cd').textContent='Today is the day! 🎉';
+
+/* ---------- JUNGLE SOUND ---------- */
+let AC,on=false,iv,k=0;const mu=$('mu');
+function tone(f,t,du,ty,v){const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+du);o.connect(g);g.connect(AC.m);o.start(t);o.stop(t+du+.1);return o}
+function tick(){const t=AC.currentTime,N=[523,587,659,784,880,784,659,587,523,659,587,392],f=N[k++%N.length];tone(f,t,1.6,'sine',.09);tone(f/2,t,1.8,'triangle',.05);
+if(Math.random()<.35){tone(2400,t+.5,.25,'sine',.025).frequency.exponentialRampToValueAtTime(3400,t+.72);tone(2800,t+.85,.2,'sine',.02).frequency.exponentialRampToValueAtTime(3700,t+1)}
+if(Math.random()<.4)for(let i=0;i<3;i++)tone(4300,t+.2+i*.09,.06,'square',.006)}
+mu.onclick=()=>{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();const g=AC.createGain();g.gain.value=.8;g.connect(AC.destination);AC.m=g;const b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;const n=AC.createBufferSource();n.buffer=b;n.loop=true;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=420;const q=AC.createGain();q.gain.value=.06;n.connect(f);f.connect(q);q.connect(g);n.start()}
+on=!on;if(on){AC.resume();tick();iv=setInterval(tick,1700)}else{clearInterval(iv);AC.suspend()}
+mu.classList.toggle('on',on);mu.lastElementChild.textContent=on?'Sound on':'Play jungle sound'};
+</script></body></html>
