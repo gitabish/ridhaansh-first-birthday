@@ -496,7 +496,16 @@ function tone(f,t,du,ty,v){const o=AC.createOscillator(),g=AC.createGain();o.typ
 function tick(){const t=AC.currentTime,N=[523,587,659,784,880,784,659,587,523,659,587,392],f=N[k++%N.length];tone(f,t,1.6,'sine',.09);tone(f/2,t,1.8,'triangle',.05);
 if(Math.random()<.35){tone(2400,t+.5,.25,'sine',.025).frequency.exponentialRampToValueAtTime(3400,t+.72);tone(2800,t+.85,.2,'sine',.02).frequency.exponentialRampToValueAtTime(3700,t+1)}
 if(Math.random()<.4)for(let i=0;i<3;i++)tone(4300,t+.2+i*.09,.06,'square',.006)}
-mu.onclick=()=>{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();const g=AC.createGain();g.gain.value=.8;g.connect(AC.destination);AC.m=g;const b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;const n=AC.createBufferSource();n.buffer=b;n.loop=true;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=420;const q=AC.createGain();q.gain.value=.06;n.connect(f);f.connect(q);q.connect(g);n.start()}
-on=!on;if(on){AC.resume();tick();iv=setInterval(tick,1700)}else{clearInterval(iv);AC.suspend()}
-mu.classList.toggle('on',on);mu.lastElementChild.textContent=on?'Sound on':'Play jungle sound'};
+function initAC(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();const g=AC.createGain();g.gain.value=.8;g.connect(AC.destination);AC.m=g;const b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;const n=AC.createBufferSource();n.buffer=b;n.loop=true;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=420;const q=AC.createGain();q.gain.value=.06;n.connect(f);f.connect(q);q.connect(g);n.start()}
+}
+function setSound(v){initAC();if(v===on)return;on=v;if(on){AC.resume();tick();iv=setInterval(tick,1700)}else{clearInterval(iv);AC.suspend()}
+mu.classList.toggle('on',on);mu.lastElementChild.textContent=on?'Sound on':'Play jungle sound'}
+let userOff=false;
+mu.onclick=e=>{e.stopPropagation();userOff=on;setSound(!on)};
+/* autoplay: try now; browsers that block it start on the first touch/tap/key */
+const EV=['pointerdown','touchend','keydown','click'];
+function auto(e){if(e&&mu.contains(e.target))return;if(!userOff&&!on)setSound(true);if(on&&AC.state==='running')EV.forEach(n=>removeEventListener(n,auto,true))}
+EV.forEach(n=>addEventListener(n,auto,{capture:true,passive:true}));
+try{initAC();AC.resume().then(()=>{if(AC.state==='running'&&!on)setSound(true)})}catch(e){}
+
 </script></body></html>
