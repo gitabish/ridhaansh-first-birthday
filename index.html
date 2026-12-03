@@ -498,8 +498,10 @@ RV.forEach(e=>io.observe(e));
 let rvT=0;addEventListener('scroll',()=>{if(rvT)return;rvT=setTimeout(()=>{rvT=0;const vh=innerHeight;RV.forEach(e=>{if(!e.classList.contains('in')&&e.getBoundingClientRect().top<vh*.95)show(e)})},250)},{passive:true});
 
 /* ---------- COUNTDOWN ---------- */
-const d=Math.ceil((new Date(2026,11,29,17,30)-new Date())/864e5),cd=$('cd');
-if(d>1)cd.textContent=d+' sleeps to go!';else if(d===1)cd.textContent='Just 1 more sleep!';else cd.closest('.sleepy').querySelector('.cd').textContent='Today is the day! 🎉';
+const cd=$('cd');
+function count(){const n=new Date(),d=Math.round((Date.UTC(2026,11,29)-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
+ cd.textContent=d>1?d+' sleeps to go!':d===1?'Just 1 more sleep!':d===0?'Today is the day! 🎉':'Thank you for celebrating with us! 💛'}
+count();setInterval(count,60000);
 
 /* ---------- JUNGLE SOUND ---------- */
 let AC,on=false,iv,k=0;const mu=$('mu');
